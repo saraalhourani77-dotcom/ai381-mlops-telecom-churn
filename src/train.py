@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 import joblib
 import mlflow
@@ -138,5 +138,13 @@ def train_and_promote(
 
 
 if __name__ == "__main__":
+    import sys
+
     result = train_and_promote()
     print("Training result:", result)
+    if not result["promoted"]:
+        # Promotion gate: a non-zero exit code stops CI and the Docker build,
+        # so a weak model can never reach the image or the cluster.
+        print(f"Promotion gate FAILED: f1_score < {PROMOTION_F1_THRESHOLD}")
+        sys.exit(1)
+    print("Promotion gate PASSED: model saved to models/model.joblib")
