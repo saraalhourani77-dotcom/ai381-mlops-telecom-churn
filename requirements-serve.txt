@@ -1,0 +1,10 @@
+# Runtime-only dependencies for the API container.
+# MLflow and pytest are only needed for training and testing, so they are left
+# out to keep the production image small and reduce its attack surface.
+fastapi==0.115.0
+uvicorn==0.30.6
+scikit-learn==1.5.2
+pandas==2.2.3
+numpy==2.1.1
+joblib==1.4.2
+pydantic==2.9.2

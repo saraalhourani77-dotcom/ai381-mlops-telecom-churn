@@ -1,0 +1,7 @@
+services:
+  churn-api:
+    build: .
+    image: churn-api:1.0.0
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
